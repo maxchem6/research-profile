@@ -1,0 +1,31 @@
+name: Update publications
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"      # every Monday 03:17 UTC
+  workflow_dispatch: {}        # "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Build papers.json
+        env:
+          SCHOLAR_ID: KlFwPY4AAAAJ
+          AUTHOR_NAME: Pumidech Puthongkham
+          ORCID: 0000-0001-9234-051X
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}   # optional repo variable
+        run: python scripts/build_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/papers.json
+          git diff --staged --quiet || (git commit -m "Update publications" && git push)
