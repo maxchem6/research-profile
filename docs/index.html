@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications</title>
+<style>
+  :root { --ink:#1f2933; --muted:#6b7785; --line:#e3e8ee; --bg:#fff; --accent:#1a5fb4; --band:#f6f8fb;
+          --q1:#1b7f4b; --q2:#2f6fb5; --q3:#b7791f; --q4:#b4443c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:12px; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .bar input[type=search] { flex:1 1 260px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .bar select { padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  .count { color:var(--muted); font-size:13px; margin-left:auto; }
+  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; min-width:720px; }
+  th, td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+  th { position:sticky; top:0; background:var(--band); cursor:pointer; user-select:none; white-space:nowrap; font-weight:600; font-size:13px; }
+  th[aria-sort=ascending]::after { content:" ▲"; font-size:10px; }
+  th[aria-sort=descending]::after { content:" ▼"; font-size:10px; }
+  tbody tr:hover { background:var(--band); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  th.num { text-align:right; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .journal { color:var(--muted); font-style:italic; }
+  .badge { display:inline-block; min-width:2.2em; text-align:center; padding:1px 7px; border-radius:10px; color:#fff; font-size:12px; font-weight:600; }
+  .Q1 { background:var(--q1); } .Q2 { background:var(--q2); } .Q3 { background:var(--q3); } .Q4 { background:var(--q4); }
+  .t1 { margin-left:4px; color:var(--q1); font-size:11px; font-weight:700; }
+  .note { margin-top:10px; color:var(--muted); font-size:12px; }
+  .empty { padding:24px; text-align:center; color:var(--muted); }
+  .est { color:var(--muted); } 
+</style>
+</head>
+<body>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search title, journal, year…" aria-label="Search publications">
+  <select id="quart" aria-label="Quartile"><option value="">All quartiles</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select>
+  <select id="year" aria-label="Year"><option value="">All years</option></select>
+  <span class="count" id="count"></span>
+</div>
+<div class="wrap">
+<table id="t">
+  <thead><tr>
+    <th data-k="title" aria-sort="none">Title</th>
+    <th data-k="journal">Journal</th>
+    <th data-k="year" class="num" aria-sort="descending">Year</th>
+    <th data-k="quartile">Quartile</th>
+    <th data-k="impact_factor" class="num" title="Official JIF where provided; otherwise OpenAlex 2-year mean citedness (marked ≈)">Impact factor</th>
+    <th data-k="citations" class="num">Citations</th>
+  </tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+</div>
+<p class="note" id="note"></p>
+
+<script>
+(function () {
+  var DATA_URL = "papers.json";           // same folder as this page
+  var rows = [], view = [], sortKey = "year", sortDir = -1;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+
+  fetch(DATA_URL, {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
+    rows = d.papers || [];
+    var years = Array.from(new Set(rows.map(function (r) { return r.year; }).filter(Boolean))).sort(function (a,b){return b-a;});
+    $("year").innerHTML += years.map(function (y) { return "<option>" + y + "</option>"; }).join("");
+    $("note").innerHTML = "Source: " + esc(d.source) + " (profile <a target='_blank' rel='noopener' href='https://scholar.google.com/citations?user=" + esc(d.scholar_id) + "'>Google Scholar</a>) · updated " + esc(d.updated) +
+      ". Quartile: SCImago best quartile. Impact factor: official JIF where entered, otherwise <span class='est'>≈</span> OpenAlex 2-year mean citedness (an open IF-equivalent).";
+    render();
+  }).catch(function () { $("tb").innerHTML = "<tr><td colspan='6' class='empty'>Could not load papers.json.</td></tr>"; });
+
+  function cmp(a, b) {
+    var x = a[sortKey], y = b[sortKey];
+    if (x == null || x === "") return 1;           // blanks always last
+    if (y == null || y === "") return -1;
+    if (typeof x === "string") return x.localeCompare(y) * sortDir;
+    return (x - y) * sortDir;
+  }
+
+  function render() {
+    var q = $("q").value.trim().toLowerCase(), qt = $("quart").value, yr = $("year").value;
+    var terms = q.split(/\s+/).filter(Boolean);
+    view = rows.filter(function (r) {
+      if (qt && r.quartile !== qt) return false;
+      if (yr && String(r.year) !== yr) return false;
+      var hay = (r.title + " " + r.journal + " " + r.year).toLowerCase();
+      return terms.every(function (t) { return hay.indexOf(t) > -1; });
+    }).sort(cmp);
+    $("count").textContent = view.length + " of " + rows.length + " papers";
+    $("tb").innerHTML = view.length ? view.map(function (r) {
+      var title = r.url ? "<a href='" + esc(r.url) + "' target='_blank' rel='noopener'>" + esc(r.title) + "</a>" : esc(r.title);
+      var qb = r.quartile ? "<span class='badge " + esc(r.quartile) + "'>" + esc(r.quartile) + "</span>" + (r.quartile === "Q1" ? "<span class='t1'>T1</span>" : "") : "–";
+      var imf = r.impact_factor == null ? "–" : (r.if_kind === "OA-2yr" ? "<span class='est' title='OpenAlex 2-yr mean citedness'>≈</span>" : "") + Number(r.impact_factor).toFixed(1);
+      return "<tr><td>" + title + "</td><td class='journal'>" + esc(r.journal) + "</td><td class='num'>" + esc(r.year || "") +
+             "</td><td>" + qb + "</td><td class='num'>" + imf + "</td><td class='num'>" + esc(r.citations) + "</td></tr>";
+    }).join("") : "<tr><td colspan='6' class='empty'>No matching papers.</td></tr>";
+  }
+
+  ["q","quart","year"].forEach(function (id) { $(id).addEventListener("input", render); });
+  Array.prototype.forEach.call(document.querySelectorAll("th[data-k]"), function (th) {
+    th.addEventListener("click", function () {
+      var k = th.getAttribute("data-k");
+      sortDir = (sortKey === k) ? -sortDir : (["title","journal","quartile"].indexOf(k) > -1 ? 1 : -1);
+      sortKey = k;
+      Array.prototype.forEach.call(document.querySelectorAll("th"), function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+      render();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+issn,journal,jif,jif_year,quartile
+# Optional. Paste official Clarivate JCR values here (about once a year). Lines starting with # are ignored.
+# Rows here override the open metrics; quartile (Q1-Q4) is optional and overrides SCImago.
+# Example:  0003-2700,Analytical Chemistry,7.4,2023,Q1
