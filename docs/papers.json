@@ -1,1 +1,315 @@
-{"updated":"","source":"","scholar_id":"KlFwPY4AAAAJ","papers":[]}
+{
+ "updated": "2026-12-20",
+ "source": "OpenAlex",
+ "scholar_id": "KlFwPY4AAAAJ",
+ "papers": [
+  {
+   "title": "Sensitive detection of carbofuran in agricultural products with tunable functionalization of laser-induced graphene electrodes",
+   "journal": "Sensors and Actuators B: Chemical",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 8.63,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 8,
+   "url": "https://doi.org/10.1016/j.snb.2026.139686"
+  },
+  {
+   "title": "Laser-Induced Graphene Enabled Highly Sensitive Lumpy Skin Disease Detection and Vaccine Validation",
+   "journal": "ACS Sensors",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 11.25,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 3,
+   "url": "https://doi.org/10.1021/acssensors.5c02816"
+  },
+  {
+   "title": "Laser fabrication of bismuth nanoplatelets-modified porous graphene electrode for simultaneous detection of lead and cadmium",
+   "journal": "Microchemical Journal",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 5.8,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 3,
+   "url": "https://doi.org/10.1016/j.microc.2026.118429"
+  },
+  {
+   "title": "Bifunctional Laser-Induced Graphene Platforms for Integrated Electrochemical Sensing and Matrix-Free LDI-MS Quantitation of Sarcosine",
+   "journal": "Analytical Chemistry",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 7.5,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 1,
+   "url": "https://doi.org/10.1021/acs.analchem.6c01572"
+  },
+  {
+   "title": "Intelligent diagnostics: AI-augmented microfluidic devices for non-invasive and minimally invasive disease biomarker monitoring",
+   "journal": "The Analyst",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 3.66,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 0,
+   "url": "https://doi.org/10.1039/d6an00751a"
+  },
+  {
+   "title": "Author response for \"Intelligent Diagnostics: AI-Augmented Microfluidic Devices for Non-Invasive and Minimally Invasive Disease Biomarker Monitoring\"",
+   "journal": "Publons reviews and discussion",
+   "year": 2026,
+   "quartile": null,
+   "impact_factor": 0.0,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 0,
+   "url": "https://doi.org/10.1039/d6an00751a/v2/response1"
+  },
+  {
+   "title": "Polyaniline/Cellulose Nanofiber/Polyvinyl Alcohol Porous Conductive Hydrogel-Modified Graphene Electrode for Simultaneous Detection of Cadmium and Nickel in Wastewater",
+   "journal": "Microchemical Journal",
+   "year": 2025,
+   "quartile": null,
+   "impact_factor": 5.8,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 20,
+   "url": "https://doi.org/10.1016/j.microc.2025.112951"
+  },
+  {
+   "title": "Laser-Induced Graphene-Based microfluidic electrochemical biosensor for clinical analysis",
+   "journal": "Microchemical Journal",
+   "year": 2025,
+   "quartile": null,
+   "impact_factor": 5.8,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 12,
+   "url": "https://doi.org/10.1016/j.microc.2025.113734"
+  },
+  {
+   "title": "Functionalized laser-induced graphene enabled ultrasensitive electroimmunoassay for rapid hepatitis B virus detection",
+   "journal": "Bioelectrochemistry",
+   "year": 2025,
+   "quartile": null,
+   "impact_factor": 5.42,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 7,
+   "url": "https://doi.org/10.1016/j.bioelechem.2025.109179"
+  },
+  {
+   "title": "Smartphone based wearable sweat glucose sensing device correlated with machine learning for real-time diabetes screening",
+   "journal": "Analytica Chimica Acta",
+   "year": 2024,
+   "quartile": null,
+   "impact_factor": 6.14,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 81,
+   "url": "https://doi.org/10.1016/j.aca.2024.342761"
+  },
+  {
+   "title": "Size-dependent electrochemistry of laser-induced graphene electrodes",
+   "journal": "Electrochimica Acta",
+   "year": 2024,
+   "quartile": null,
+   "impact_factor": 5.74,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 48,
+   "url": "https://doi.org/10.1016/j.electacta.2024.144452"
+  },
+  {
+   "title": "Recent advances and trends in the applications of nanomaterials in optical sensing platforms",
+   "journal": "TrAC Trends in Analytical Chemistry",
+   "year": 2024,
+   "quartile": null,
+   "impact_factor": 15.38,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 44,
+   "url": "https://doi.org/10.1016/j.trac.2024.117914"
+  },
+  {
+   "title": "Surface-engineered natural fibers: Emerging alternative substrates for chemical sensor applications: A review",
+   "journal": "International Journal of Biological Macromolecules",
+   "year": 2024,
+   "quartile": null,
+   "impact_factor": 9.58,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 13,
+   "url": "https://doi.org/10.1016/j.ijbiomac.2024.132185"
+  },
+  {
+   "title": "Portable Quantitative Chemical Analysis: Digital Image Colorimetric Detection of Fe(III) with Curcumin Paper",
+   "journal": "Journal of Chemical Education",
+   "year": 2023,
+   "quartile": null,
+   "impact_factor": 4.33,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 19,
+   "url": "https://doi.org/10.1021/acs.jchemed.3c00483"
+  },
+  {
+   "title": "From In-Class Experiments to Lab@Home for General Chemistry Laboratory: Hands-On Experiences During the Pandemic Lockdown",
+   "journal": "Journal of Chemical Education",
+   "year": 2022,
+   "quartile": null,
+   "impact_factor": 4.33,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 9,
+   "url": "https://doi.org/10.1021/acs.jchemed.2c00853"
+  },
+  {
+   "title": "Machine learning and chemometrics for electrochemical sensors: moving forward to the future of analytical chemistry",
+   "journal": "The Analyst",
+   "year": 2021,
+   "quartile": null,
+   "impact_factor": 3.66,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 173,
+   "url": "https://doi.org/10.1039/d1an01148k"
+  },
+  {
+   "title": "Non-invasive wearable chemical sensors in real-life applications",
+   "journal": "Analytica Chimica Acta",
+   "year": 2021,
+   "quartile": null,
+   "impact_factor": 6.14,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 150,
+   "url": "https://doi.org/10.1016/j.aca.2021.338643"
+  },
+  {
+   "title": "Recent advances in fast-scan cyclic voltammetry",
+   "journal": "The Analyst",
+   "year": 2020,
+   "quartile": null,
+   "impact_factor": 3.66,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 257,
+   "url": "https://doi.org/10.1039/c9an01925a"
+  },
+  {
+   "title": "Structural Similarity Image Analysis for Detection of Adenosine and Dopamine in Fast-Scan Cyclic Voltammetry Color Plots",
+   "journal": "Analytical Chemistry",
+   "year": 2020,
+   "quartile": null,
+   "impact_factor": 7.5,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 36,
+   "url": "https://doi.org/10.1021/acs.analchem.0c01214"
+  },
+  {
+   "title": "Complex sex and estrous cycle differences in spontaneous transient adenosine",
+   "journal": "Journal of Neurochemistry",
+   "year": 2020,
+   "quartile": null,
+   "impact_factor": 4.75,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 29,
+   "url": "https://doi.org/10.1111/jnc.14981"
+  },
+  {
+   "title": "Thin layer cell behavior of CNT yarn and cavity carbon nanopipette electrodes: Effect on catecholamine detection",
+   "journal": "Electrochimica Acta",
+   "year": 2020,
+   "quartile": null,
+   "impact_factor": 5.74,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 27,
+   "url": "https://doi.org/10.1016/j.electacta.2020.137032"
+  },
+  {
+   "title": "Review: new insights into optimizing chemical and 3D surface structures of carbon electrodes for neurotransmitter detection",
+   "journal": "Analytical Methods",
+   "year": 2019,
+   "quartile": null,
+   "impact_factor": 2.86,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 108,
+   "url": "https://doi.org/10.1039/c8ay02472c"
+  },
+  {
+   "title": "Cavity Carbon-Nanopipette Electrodes for Dopamine Detection",
+   "journal": "Analytical Chemistry",
+   "year": 2019,
+   "quartile": null,
+   "impact_factor": 7.5,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 105,
+   "url": "https://doi.org/10.1021/acs.analchem.8b05885"
+  },
+  {
+   "title": "Nanodiamond Coating Improves the Sensitivity and Antifouling Properties of Carbon Fiber Microelectrodes",
+   "journal": "ACS Sensors",
+   "year": 2019,
+   "quartile": null,
+   "impact_factor": 11.25,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 93,
+   "url": "https://doi.org/10.1021/acssensors.9b00994"
+  },
+  {
+   "title": "Mechanism of Histamine Oxidation and Electropolymerization at Carbon Electrodes",
+   "journal": "Analytical Chemistry",
+   "year": 2019,
+   "quartile": null,
+   "impact_factor": 7.5,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 73,
+   "url": "https://doi.org/10.1021/acs.analchem.9b01178"
+  },
+  {
+   "title": "(Invited) New Carbon Electrodes for Neurochemistry",
+   "journal": "ECS Meeting Abstracts",
+   "year": 2019,
+   "quartile": null,
+   "impact_factor": 0.12,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 0,
+   "url": "https://doi.org/10.1149/ma2019-02/55/2419"
+  },
+  {
+   "title": "3D‐Printed Carbon Electrodes for Neurotransmitter Detection",
+   "journal": "Angewandte Chemie International Edition",
+   "year": 2018,
+   "quartile": null,
+   "impact_factor": 16.9,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 139,
+   "url": "https://doi.org/10.1002/anie.201809992"
+  },
+  {
+   "title": "Carbon Nanohorn‐modified Carbon Fiber Microelectrodes for Dopamine Detection",
+   "journal": "Electroanalysis",
+   "year": 2018,
+   "quartile": null,
+   "impact_factor": 2.69,
+   "if_kind": "OA-2yr",
+   "if_year": null,
+   "citations": 65,
+   "url": "https://doi.org/10.1002/elan.201700667"
+  }
+ ]
+}
